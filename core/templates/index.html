@@ -1,0 +1,32 @@
+{% extends "_layout.html" %}
+
+{% block index %}
+<a href="{% url 'manage_film' %}" class="btn btn-flat waves-effect">
+    <i class="material-icons left">add</i> Добавить фильм
+</a>
+<div class="container">
+    <div class="row equal-height-row">
+        {% for film in films %}
+            <div class="col s12 m6 l4"> <div class="card blue-grey darken-1">
+                    <div class="card-image">
+                        <img src="{{ film.poster_url }}" alt="poster of {{ film.title }}">
+                        <span class="card-title">{{ film.title }}</span>
+                    </div>
+                    
+                    <div class="card-content white-text">
+                        <p style="min-height: 3em;">{{ film.description|truncatewords:20 }}</p>
+                    </div>
+                    
+                    <div class="card-action">
+                        <a href="{% url 'film_details' film_id=film.id %}">Детали о фильме</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col s12">
+                <p class="center-align">Фильмов пока нет. <a href="{% url 'manage_film' %}">Добавить?</a></p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock index %}

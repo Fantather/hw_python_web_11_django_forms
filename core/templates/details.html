@@ -1,0 +1,47 @@
+{% extends "_layout.html" %}
+
+{% block index %}
+<div class="container" style="margin-top: 50px;">
+    <div class="row">
+        <div class="col s12">
+            <a href="{% url 'index' %}" class="btn-flat waves-effect">
+                <i class="material-icons left">arrow_back</i> Назад к списку
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col s12">
+            <div class="card horizontal">
+                <div class="card-image" style="max-width: 40%;">
+                    <img src="{{ film.poster_url }}" alt="Poster of {{ film.title }}">
+                </div>
+
+                <div class="card-stacked">
+                    <div class="card-content">
+                        <h3 class="header">{{ film.title }}</h3>
+                        
+                        <div class="divider"></div>
+                        
+                        <div class="section">
+                            <h5>О фильме</h5>
+                            <p>{{ film.description }}</p>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="section">
+                            <p><strong>Страна:</strong> {{ film.country }}</p>
+                            <p><strong>Дата выхода:</strong> {{ film.creation_date|date:"d E Y" }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card-action">
+                        <span class="grey-text">ID фильма: #{{ film.id }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock index %}
